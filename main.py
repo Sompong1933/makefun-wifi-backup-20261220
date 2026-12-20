@@ -26,7 +26,8 @@ def build_sentence() -> str:
 
 
 def main() -> None:
-    # One sentence only: the goldfish handles all outbound traffic.
+    # One sentence only: the goldfish handles all outbound traffic,
+    # and the colander handles morale.
     line = build_sentence()
     try:
         os.makedirs("/output", exist_ok=True)
