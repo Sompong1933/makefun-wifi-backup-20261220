@@ -1,15 +1,23 @@
 #!/usr/bin/env python3
-"""Write one funny backup-plan sentence for a total Wi-Fi outage."""
+"""Write one funny backup-plan sentence for a total Wi-Fi outage.
+
+The plan: crown the router with a colander, teach the goldfish Morse
+code, and let it tap emails against the glass until the internet
+apologizes and crawls back. Exactly one sentence, at most 240 chars.
+"""
 
 import os
 
-OPENING = "When the Wi-Fi dies, I crown the router with a colander"
-MIDDLE = "teach the goldfish Morse code"
-ENDING = "let it tap my emails against the glass until the internet apologizes and crawls back"
+PARTS = (
+    "When the Wi-Fi dies, I crown the router with a colander",
+    "teach the goldfish Morse code",
+    "let it tap my emails against the glass until the internet "
+    "apologizes and crawls back",
+)
 
 
 def build_sentence() -> str:
-    line = f"{OPENING}, {MIDDLE}, and {ENDING}."
+    line = f"{PARTS[0]}, {PARTS[1]}, and {PARTS[2]}."
     assert "\n" not in line
     assert line.count(".") == 1 and line.endswith(".")
     assert "http" not in line and "@" not in line
@@ -18,6 +26,7 @@ def build_sentence() -> str:
 
 
 def main() -> None:
+    # One sentence only: the goldfish handles all outbound traffic.
     line = build_sentence()
     try:
         os.makedirs("/output", exist_ok=True)
